@@ -751,3 +751,102 @@ a:focus {
 
 
 
+
+/* CoRL 2026 page additions */
+.venue-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: #fff4ed;
+  color: #e7652b;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.affiliations {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.affiliations .author-block {
+  margin-right: 0.8rem;
+}
+
+.section-subtitle {
+  margin-top: 3rem !important;
+}
+
+.paper-figure img {
+  width: 100%;
+  display: block;
+  border-radius: var(--border-radius);
+  background: white;
+}
+
+.figure-caption {
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.io-card {
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.9rem;
+  border-left: 4px solid var(--border-color);
+  background: var(--background-secondary);
+  border-radius: 6px;
+}
+
+.io-card.is-ours {
+  border-left-color: #e7652b;
+  background: #fff4ed;
+}
+
+.io-card.is-ours strong {
+  color: #e7652b;
+}
+
+.results-table {
+  font-size: 0.92rem;
+  background: transparent;
+}
+
+.results-table th,
+.results-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: nowrap;
+}
+
+.results-table tr.is-ours td {
+  background: #fff4ed;
+  font-weight: 700;
+}
+
+.results-table tr.group-row td {
+  text-align: left !important;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+#teaser-video {
+  width: 100%;
+  border-radius: var(--border-radius-lg);
+}
+
+.section.hero > .container {
+  width: 100%;
+  min-width: 0;
+}
+
+.table-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+#bibtex-code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

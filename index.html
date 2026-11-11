@@ -3,446 +3,343 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <!-- Primary Meta Tags -->
-  <meta name="title" content="Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch">
-  <meta name="description" content="We learn implicit impedance for sensorless teleoperation by modeling intent–execution mismatch, enabling robust contact-rich and dynamic manipulation.">
-  <meta name="keywords" content="teleoperation, imitation learning, impedance control, intent-execution mismatch, sensorless robots, visuomotor policy, robotics">
-  <meta name="author" content="Cuijie Xu, Shurui Zheng, Zihao Su, Yuanfan Xu, Tinghao Yi, Xudong Zhang, Jian Wang, Yu Wang, Jinchen Yu">
+  <meta name="title" content="Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning">
+  <meta name="description" content="Conditioning visuomotor policies on both the teleoperation command and the robot execution exposes their mismatch as a cue for contact, latency and payload, without force, tactile or motor-current input. CoRL 2026.">
+  <meta name="keywords" content="imitation learning, contact-rich manipulation, force awareness, teleoperation, command-execution mismatch, visuomotor policy, robotics">
+  <meta name="author" content="Cuijie Xu, Shurui Zheng, Zihao Su, Zhongchen Jian, Yuanfan Xu, Tinghao Yi, Xudong Zhang, Jian Wang, Yu Wang, Jincheng Yu">
   <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
+
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Tsinghua University">
-  <meta property="og:title" content="Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch">
-  <meta property="og:description" content="We learn implicit impedance for sensorless teleoperation by modeling intent–execution mismatch, enabling robust contact-rich and dynamic manipulation.">
-  <meta property="og:url" content="https://example.com/mind-the-gap">
-  <meta property="og:image" content="https://example.com/RSS_2026_Mind_the_Gap/figures/Figure0.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mind the Gap - Research Preview">
-  <meta property="article:published_time" content="2026-02-09T00:00:00.000Z">
-  <meta property="article:author" content="Cuijie Xu">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="teleoperation">
-  <meta property="article:tag" content="impedance control">
-
-  <!-- Twitter -->
+  <meta property="og:title" content="Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning">
+  <meta property="og:description" content="EC2C conditions on both command and execution while predicting commands, exposing command-execution mismatch to the policy. CoRL 2026.">
+  <meta property="og:url" content="https://xucj98.github.io/mind-the-gap-page/">
+  <meta property="og:image" content="https://xucj98.github.io/mind-the-gap-page/static/images/paper/teaser.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch">
-  <meta name="twitter:description" content="We learn implicit impedance for sensorless teleoperation by modeling intent–execution mismatch, enabling robust contact-rich and dynamic manipulation.">
-  <meta name="twitter:image" content="https://example.com/RSS_2026_Mind_the_Gap/figures/Figure0.png">
-  <meta name="twitter:image:alt" content="Mind the Gap - Research Preview">
+  <meta name="twitter:title" content="Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning">
+  <meta name="twitter:description" content="EC2C conditions on both command and execution while predicting commands, exposing command-execution mismatch to the policy. CoRL 2026.">
+  <meta name="twitter:image" content="https://xucj98.github.io/mind-the-gap-page/static/images/paper/teaser.jpg">
 
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch">
+  <!-- Academic metadata -->
+  <meta name="citation_title" content="Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning">
   <meta name="citation_author" content="Xu, Cuijie">
   <meta name="citation_author" content="Zheng, Shurui">
   <meta name="citation_author" content="Su, Zihao">
+  <meta name="citation_author" content="Jian, Zhongchen">
   <meta name="citation_author" content="Xu, Yuanfan">
   <meta name="citation_author" content="Yi, Tinghao">
   <meta name="citation_author" content="Zhang, Xudong">
   <meta name="citation_author" content="Wang, Jian">
   <meta name="citation_author" content="Wang, Yu">
-  <meta name="citation_author" content="Yu, Jinchen">
+  <meta name="citation_author" content="Yu, Jincheng">
   <meta name="citation_publication_date" content="2026">
-  <!-- <meta name="citation_conference_title" content="Robotics: Science and Systems (RSS)">
-  <meta name="citation_pdf_url" content="https://example.com/RSS_2026_Mind_the_Gap/arxiv.pdf"> -->
-  
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <meta name="citation_conference_title" content="Conference on Robot Learning (CoRL)">
+  <meta name="citation_arxiv_id" content="2602.08776">
 
+  <title>Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning</title>
 
-  <title>Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch | Academic Research</title>
-  
-  <!-- Favicon and App Icons -->
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
+
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch",
-    "description": "We learn implicit impedance for sensorless teleoperation by modeling intent–execution mismatch, enabling robust contact-rich and dynamic manipulation.",
-    "author": [
-      {
-        "@type": "Person",
-        "name": "Cuijie Xu",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Shurui Zheng",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Zihao Su",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Jilin University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Yuanfan Xu",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Tinghao Yi",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "EFORT Intelligent Robot Co., Ltd."
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Xudong Zhang",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Jian Wang",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Yu Wang",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Jinchen Yu",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Tsinghua University"
-        }
-      }
-    ],
-    "datePublished": "2026-02-09",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Robotics: Science and Systems (RSS)"
-    },
-    "url": "https://example.com/mind-the-gap",
-    "image": "https://example.com/RSS_2026_Mind_the_Gap/figures/Figure0.png",
-    "keywords": ["teleoperation", "imitation learning", "impedance control", "intent-execution mismatch", "sensorless robots", "visuomotor policy", "robotics"],
-    "abstract": "Teleoperation inherently relies on the human operator acting as a closed-loop controller to actively compensate for hardware imperfections, including latency, mechanical friction, and lack of explicit force feedback. Standard Behavior Cloning (BC), by mimicking the robot’s executed trajectory, fundamentally ignores this compensatory mechanism. We argue that this omission is fatal on the low-cost, sensorless hardware, where the significant divergence between command and execution causes standard policies to fail. In this work, we propose a Dual-State Conditioning framework that shifts the learning objective to Intent Cloning (master command). We posit that the Intent-Execution Mismatch—the discrepancy between master command and slave response—is not noise, but a critical signal that physically encodes implicit interaction forces and algorithmically reveals the operator's strategy for overcoming system dynamics. By predicting the master intent, our policy learns to generate a virtual equilibrium point, effectively realizing implicit impedance control. Furthermore, by explicitly conditioning on the history of this mismatch, the model performs implicit system identification, perceiving tracking errors as external forces to close the control loop. To bridge the temporal gap caused by inference latency, we further formulate the policy as a trajectory inpainter to ensure continuous control. We validate our approach on a sensorless, low-cost bi-manual setup. Empirical results across tasks requiring contact-rich manipulation and dynamic tracking reveal a decisive gap: while standard execution-cloning fails due to the inability to overcome contact stiffness and tracking lag, our mismatch-aware approach achieves robust success. This presents a minimalist behavior cloning framework for low-cost hardware, enabling force perception and dynamic compensation without relying on explicit force sensing.",
-    "citation": "Xu, C., Zheng, S., Su, Z., Xu, Y., Yi, T., Zhang, X., Wang, J., Wang, Y., & Yu, J. (2026). Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch. Robotics: Science and Systems (RSS).",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://example.com/mind-the-gap"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "Teleoperation"
-      },
-      {
-        "@type": "Thing", 
-        "name": "Imitation Learning"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Tsinghua University",
-    "url": "https://www.tsinghua.edu.cn",
-    "logo": "https://example.com/static/images/favicon.ico",
-    "sameAs": [
-      "https://github.com"
-    ]
-  }
-  </script>
 </head>
 <body>
 
-
-  <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
   <main id="main-content">
+
+  <!-- Title -->
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch</h1>
+            <div class="venue-badge">CoRL 2026 · Austin, Texas</div>
+            <h1 class="title is-1 publication-title">Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning</h1>
             <div class="is-size-5 publication-authors">
               <span class="author-block">Cuijie Xu<sup>1</sup>,</span>
               <span class="author-block">Shurui Zheng<sup>1,2</sup>,</span>
-              <span class="author-block">Zihao Su<sup>3</sup>,</span>
-              <span class="author-block">Yuanfan Xu<sup>1</sup>,</span>
-              <span class="author-block">Tinghao Yi<sup>4</sup>,</span>
+              <span class="author-block">Zihao Su<sup>3,6</sup>,</span>
+              <span class="author-block">Zhongchen Jian<sup>1</sup>,</span>
+              <span class="author-block">Yuanfan Xu<sup>4</sup>,</span>
+              <span class="author-block">Tinghao Yi<sup>5</sup>,</span>
               <span class="author-block">Xudong Zhang<sup>1</sup>,</span>
               <span class="author-block">Jian Wang<sup>1</sup>,</span>
               <span class="author-block">Yu Wang<sup>1</sup>,</span>
-              <span class="author-block">Jinchen Yu<sup>1*</sup></span>
+              <span class="author-block">Jincheng Yu<sup>1*</sup></span>
             </div>
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <sup>1</sup>Department of Electronic Engineering, Tsinghua University<br>
-                <sup>2</sup>Qiuzhen College, Tsinghua University<br>
-                <sup>3</sup>Jilin University<br>
-                <sup>4</sup>EFORT Intelligent Robot Co., Ltd.<br>
-                <!-- Robotics: Science and Systems (RSS) 2026<br> -->
-                <small><sup>*</sup>Corresponding author: yu-jc@mail.tsinghua.edu.cn</small>
+            <div class="is-size-6 publication-authors affiliations">
+              <span class="author-block"><sup>1</sup>Department of Electronic Engineering, Tsinghua University</span>
+              <span class="author-block"><sup>2</sup>Qiuzhen College, Tsinghua University</span>
+              <span class="author-block"><sup>3</sup>School of Mechanical and Aerospace Engineering, Jilin University</span>
+              <span class="author-block"><sup>4</sup>Striding AI</span>
+              <span class="author-block"><sup>5</sup>EFORT Intelligent Robot Co., Ltd.</span>
+              <span class="author-block"><sup>6</sup>Tianfu Jiangxi Laboratory</span>
+              <br><small><sup>*</sup>Corresponding author: yu-jc@mail.tsinghua.edu.cn</small>
+            </div>
+
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2602.08776" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
               </span>
-            </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                      <span class="link-block">
-                        <a href="RSS_2026_Mind_the_Gap/arxiv.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <span class="link-block">
-                      <a target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Code (Comming Soon)</span>
-                    </a>
-                  </span>
-
-                  <span class="link-block">
-                    <a href="assets/video_fast.mp4" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-video"></i>
-                    </span>
-                    <span>Video</span>
-                  </a>
-                </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2602.08776" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="assets/mind_the_gap_corl.mp4" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-video"></i></span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (Coming Soon)</span>
+                </a>
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <video id="tree" autoplay controls muted loop height="100%" preload="metadata">
-        <source src="assets/video_fast.mp4" type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        Implicit Impedance Learning on Sensorless Hardware: our method enables low-cost robots to master force-sensitive and dynamic tasks without explicit force or tactile feedback.
-      </h2>
+  <!-- Teaser video -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <video id="teaser-video" autoplay controls muted loop playsinline preload="metadata" poster="static/images/paper/teaser.jpg">
+          <source src="assets/mind_the_gap_corl.mp4" type="video/mp4">
+        </video>
+        <h2 class="subtitle has-text-centered">
+          Low-cost, position-controlled arms perform plug insertion, surface wiping, tossing and weight sorting
+          without force, tactile or motor-current policy input, by conditioning on command-execution mismatch.
+        </h2>
+      </div>
     </div>
-  </div>
-</section>
-<!-- End teaser video -->
+  </section>
 
-<!-- Paper abstract -->
-<!-- <section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Contact-rich teleoperation logs expose a policy I/O design choice: demonstrations may contain the robot
+              execution (<i>E</i>), leader command (<i>C</i>), or both. These signals are not interchangeable: E2E may
+              discard contact-generating command offsets, whereas E2C preserves these offsets as action targets but omits
+              commands from the policy input. We study Dual-State Conditioning (EC2C), which conditions on both <i>E</i>
+              and <i>C</i> while predicting future <i>C</i>, exposing command-execution mismatch as a cue for contact,
+              latency, payload, and operator compensation; in quasi-static contact, this cue is often force-correlated.
+              Across real-world contact-rich and dynamic tasks on a low-cost setup without force, tactile, or
+              motor-current policy input, EC2C improves over execution-only conditioning under matched observation
+              horizons. These results support EC2C as a practical I/O choice for contact-rich imitation learning. We
+              further introduce latency-adaptive inpainting to maintain action-chunk continuity during asynchronous
+              execution. Finally, we discuss practical strategies to mitigate copy-cat shortcut learning from command
+              histories.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">The Command-Execution Gap</h2>
+      <div class="columns is-vcentered">
+        <div class="column is-6">
+          <figure class="paper-figure">
+            <img src="static/images/paper/command_execution.svg" alt="Command and execution of the right arm in a Blind Plug demonstration" loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-6 content">
           <p>
-            Teleoperation inherently relies on the human operator acting as a closed-loop controller to actively compensate for hardware imperfections, including latency, mechanical friction, and lack of explicit force feedback. Standard Behavior Cloning (BC), by mimicking the robot’s executed trajectory, fundamentally ignores this compensatory mechanism. We argue that this omission is fatal on the low-cost, sensorless hardware, where the significant divergence between “command” and “execution” causes standard policies to fail.
-            In this work, we propose a Dual-State Conditioning framework that shifts the learning objective to “Intent Cloning” (master command). We posit that the Intent-Execution Mismatch—the discrepancy between master command and slave response—is not noise, but a critical signal that physically encodes implicit interaction forces and algorithmically reveals the operator's strategy for overcoming system dynamics. By predicting the master intent, our policy learns to generate a “virtual equilibrium point”, effectively realizing implicit impedance control. Furthermore, by explicitly conditioning on the history of this mismatch, the model performs implicit system identification, perceiving tracking errors as external forces to close the control loop. To bridge the temporal gap caused by inference latency, we further formulate the policy as a trajectory inpainter to ensure continuous control.
-            We validate our approach on a sensorless, low-cost bi-manual setup. Empirical results across tasks requiring contact-rich manipulation and dynamic tracking reveal a decisive gap: while standard execution-cloning fails due to the inability to overcome contact stiffness and tracking lag, our mismatch-aware approach achieves robust success. This presents a minimalist behavior cloning framework for low-cost hardware, enabling force perception and dynamic compensation without relying on explicit force sensing.
+            Latency, finite controller gains, backlash, friction, gravity and contact all make the robot's executed
+            motion <i>E</i> differ from the command <i>C</i> it receives. Teleoperators compensate for this gap, for
+            example by commanding past a surface to press it.
+          </p>
+          <p>
+            The plot shows one real Blind Plug demonstration (right arm, insertion axis). In free motion, <i>E</i>
+            lags behind <i>C</i>; once the plug touches the socket, <i>E</i> stops while <i>C</i> keeps pushing.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="title is-4 has-text-centered section-subtitle">Three I/O choices from paired teleoperation logs</h3>
+      <div class="columns is-vcentered">
+        <div class="column is-5">
+          <figure class="paper-figure">
+            <img src="static/images/paper/io_choices.jpg" alt="E2E, E2C and EC2C pipelines" loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-7">
+          <div class="io-card">
+            <strong>E2E</strong> &nbsp;<i>E</i> → <i>E</i><br>
+            Fits execution-only logs or near-ideal controllers. On imperfect hardware it drops the command offsets
+            that create contact pressure.
+          </div>
+          <div class="io-card">
+            <strong>E2C</strong> &nbsp;<i>E</i> → <i>C</i><br>
+            Keeps the operator's command target, including virtual-equilibrium offsets, but from execution alone it
+            cannot tell free tracking from contact, payload or controller error.
+          </div>
+          <div class="io-card is-ours">
+            <strong>EC2C (ours)</strong> &nbsp;<i>E</i> + <i>C</i> → <i>C</i><br>
+            Same action target as E2C, plus command history, so the mismatch
+            <i>ε<sub>t</sub> = x<sup>c</sup><sub>t</sub> − x<sup>e</sup><sub>t</sub></i> becomes observable at no extra
+            sensing cost.
+          </div>
+        </div>
+      </div>
+
+      <h3 class="title is-4 has-text-centered section-subtitle">Mismatch is locally force-correlated</h3>
+      <div class="columns is-vcentered">
+        <div class="column is-7">
+          <figure class="paper-figure">
+            <img src="static/images/paper/stiffness.jpg" alt="Interaction force versus mismatch in two arm poses" loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-5 content">
+          <p>
+            Under quasi-static rigid contact, mismatch is linear in the interaction force measured by a scale
+            (<i>R</i><sup>2</sup> &gt; 0.95 on every axis). The effective stiffness changes by up to 81% between the
+            contracted and extended poses, so the policy receives the raw mismatch rather than a calibrated force
+            estimate.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="title is-4 has-text-centered section-subtitle">Latency-adaptive inpainting</h3>
+      <div class="columns is-vcentered">
+        <div class="column is-5">
+          <figure class="paper-figure">
+            <img src="static/images/paper/inpainting.jpg" alt="Naive async, temporal ensembling and inpainting pipelines" loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-7 content">
+          <p>
+            During inference latency, the robot keeps executing the previous command buffer, so the first <i>d</i>
+            future commands are already committed. We condition the next action chunk on this committed prefix and
+            execute only the newly planned suffix. This keeps asynchronous execution smooth for both E2C and EC2C.
           </p>
         </div>
       </div>
     </div>
-  </div>
-</section> -->
-<!-- End paper abstract -->
+  </section>
 
+  <!-- Results -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <figure class="paper-figure">
+        <img src="static/images/paper/tasks.jpg" alt="Task suite: microwave, plug insertion, wiping, tossing and weight sorting" loading="lazy">
+      </figure>
+      <p class="has-text-centered figure-caption">
+        Two ARX-R5 follower arms at 60 Hz with RGB cameras and position-level state only. Policies: Diffusion Policy and π<sub>0</sub>.
+      </p>
 
-<!-- Image carousel -->
-<!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <img src="RSS_2026_Mind_the_Gap/figures/Figure0.png" alt="Implicit impedance learning on sensorless hardware" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Implicit impedance learning enables force-sensitive and dynamic tasks on sensorless hardware.
-        </h2>
+      <h3 class="title is-4 has-text-centered section-subtitle">Contact-rich tasks</h3>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table">
+          <thead>
+            <tr><th rowspan="2">Arch.</th><th rowspan="2">Method</th><th colspan="4">Microwave sequence</th><th>Plug (Clear)</th><th>Plug (Blind)</th><th colspan="2">Wiping</th></tr>
+            <tr><th>Open</th><th>Grasp</th><th>Place</th><th>Close</th><th>Success</th><th>Success</th><th>Strict</th><th>Effective</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="3">Diffusion Policy</td><td>E2E</td><td>0/20</td><td>11/20</td><td>15/20</td><td>14/20</td><td>–</td><td>–</td><td>0/20</td><td>0/20</td></tr>
+            <tr><td>E2C</td><td>14/20</td><td>11/20</td><td>12/20</td><td>12/20</td><td>–</td><td>–</td><td>4/20</td><td>9/20</td></tr>
+            <tr class="is-ours"><td>EC2C</td><td>20/20</td><td>12/20</td><td>17/20</td><td>20/20</td><td>–</td><td>–</td><td>13/20</td><td>17/20</td></tr>
+            <tr><td rowspan="3">π<sub>0</sub></td><td>E2E</td><td>0/20</td><td>19/20</td><td>17/20</td><td>13/20</td><td>0/20</td><td>0/20</td><td>1/20</td><td>4/20</td></tr>
+            <tr><td>E2C</td><td>18/20</td><td>18/20</td><td>20/20</td><td>18/20</td><td>19/20</td><td>8/20</td><td>4/20</td><td>13/20</td></tr>
+            <tr class="is-ours"><td>EC2C</td><td>20/20</td><td>19/20</td><td>20/20</td><td>19/20</td><td>19/20</td><td>16/20</td><td>18/20</td><td>20/20</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="item">
-        <img src="RSS_2026_Mind_the_Gap/figures/Figure1.png" alt="Dual-state conditioning for intent and execution" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Dual-State Conditioning: intent vs. execution and mismatch-aware control.
-        </h2>
+      <div class="content">
+        <p>
+          <strong>E2C makes force.</strong> E2E clones the follower pose that stops at the stiff microwave button and
+          the executed gripper width that under-clamps the plug; E2C commands past the surface, and the position
+          controller turns this offset into contact force.
+          <strong>EC2C times the force.</strong> On Blind Plug, EC2C tells faceplate contact from sliding into the
+          socket (8/20 → 16/20). On Wiping, it learns the human press-then-move strategy (strict success 4/20 → 18/20).
+        </p>
       </div>
-      <div class="item">
-        <img src="RSS_2026_Mind_the_Gap/figures/fig2.png" alt="Latency-adaptive inpainting" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-         Latency-adaptive inpainting maintains smooth control under inference delays.
-       </h2>
-     </div>
-     <div class="item">
-      <img src="RSS_2026_Mind_the_Gap/figures/tasks.png" alt="Manipulation task overview" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-        Overview of the manipulation task suite.
-      </h2>
+      <figure class="paper-figure">
+        <img src="static/images/paper/wiping.jpg" alt="E2C leaves ink residue while EC2C wipes cleanly" loading="lazy">
+      </figure>
+      <p class="has-text-centered figure-caption">E2C moves with too little pressure and leaves residue; EC2C regulates contact and erases cleanly.</p>
+
+      <h3 class="title is-4 has-text-centered section-subtitle">Mass from mismatch: conveyor weight sorting</h3>
+      <figure class="paper-figure">
+        <img src="static/images/paper/sorting.jpg" alt="Vertical mismatch peaks for heavy and light boxes" loading="lazy">
+      </figure>
+      <p class="has-text-centered figure-caption">Visually identical 50 g / 350 g boxes: heavy boxes give larger vertical mismatch peaks during lifting.</p>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table">
+          <thead>
+            <tr><th>Model</th><th>Inference</th><th>Grasp</th><th>Place</th><th>Sort</th><th>Tossing</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="6">Diffusion Policy</td></tr>
+            <tr><td>E2E</td><td>Naïve async</td><td>36/50</td><td>33/36</td><td>17/33</td><td>–</td></tr>
+            <tr><td>E2C</td><td>Naïve async</td><td>44/50</td><td>36/44</td><td>20/36</td><td>–</td></tr>
+            <tr class="is-ours"><td>EC2C</td><td>Naïve async</td><td>46/50</td><td>46/46</td><td>41/46</td><td>–</td></tr>
+            <tr class="group-row"><td colspan="6">π<sub>0</sub></td></tr>
+            <tr><td>EC2C</td><td>Sync</td><td>0/50</td><td>–</td><td>–</td><td>14/20</td></tr>
+            <tr><td>E2E</td><td>Naïve async</td><td>35/50</td><td>32/35</td><td>16/32</td><td>17/20</td></tr>
+            <tr><td>E2C</td><td>Naïve async</td><td>46/50</td><td>45/46</td><td>28/45</td><td>17/20</td></tr>
+            <tr><td>E2C</td><td>Inpainting</td><td>49/50</td><td>48/49</td><td>31/48</td><td>–</td></tr>
+            <tr><td>EC2C</td><td>Naïve async</td><td>44/50</td><td>44/44</td><td>42/44</td><td>–</td></tr>
+            <tr class="is-ours"><td>EC2C</td><td>Inpainting</td><td>50/50</td><td>49/50</td><td>48/49</td><td>18/20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption">Place is conditional on Grasp and Sort on Place. Paired-state access enables mass inference; inpainting improves moving-target grasping under either I/O.</p>
+
+      <h3 class="title is-4 has-text-centered section-subtitle">System-dynamics shift: unmodeled 500 g payload</h3>
+      <figure class="paper-figure">
+        <img src="static/images/paper/payload.jpg" alt="Nominal and payload settings for the microwave task" loading="lazy">
+      </figure>
+      <div class="table-container">
+        <table class="table is-fullwidth results-table">
+          <thead>
+            <tr><th>Method</th><th>A<sub>1</sub>→A<sub>1</sub></th><th>A<sub>1</sub>→B<sub>2</sub></th><th>B<sub>2</sub>→B<sub>2</sub></th><th>A<sub>1</sub>B<sub>2</sub>→A<sub>2</sub></th><th>A<sub>1</sub>A<sub>2</sub>B<sub>2</sub>→A<sub>2</sub></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>E2C</td><td>18/20</td><td>0/10</td><td>7/10</td><td>0/10</td><td>10/10</td></tr>
+            <tr class="is-ours"><td>EC2C</td><td>20/20</td><td>8/10</td><td>8/10</td><td>10/10</td><td>10/10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption">A: nominal dynamics, B: 500 g payload; subscripts denote visual environments. Mismatch helps identify the current command-to-execution response.</p>
     </div>
-  </div>
-</div>
-</div>
-</section> -->
-<!-- End image carousel -->
+  </section>
 
-
-
-
-<!-- Youtube video -->
-<!-- <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="publication-video">
-            <video poster="RSS_2026_Mind_the_Gap/figures/Figure1.png" controls preload="metadata">
-              <source src="RSS_2026_Mind_the_Gap/assets/smooth.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- End youtube video -->
-
-
-<!-- Video carousel -->
-<!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Task Videos</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <video poster="RSS_2026_Mind_the_Gap/figures/task_frames.png" id="video1" controls muted loop height="100%" preload="metadata">
-            <source src="RSS_2026_Mind_the_Gap/assets/wipe1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video2">
-          <video poster="RSS_2026_Mind_the_Gap/figures/task_frames.png" id="video2" controls muted loop height="100%" preload="metadata">
-            <source src="RSS_2026_Mind_the_Gap/assets/wipe2.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video3">
-          <video poster="RSS_2026_Mind_the_Gap/figures/task_frames.png" id="video3" controls muted loop height="100%" preload="metadata">
-            <source src="RSS_2026_Mind_the_Gap/assets/jitter.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- End video carousel -->
-
-
-
-
-
-
-<!-- Paper poster -->
-  <!-- <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Paper PDF</h2>
-
-      <iframe  src="RSS_2026_Mind_the_Gap/arxiv.pdf" width="100%" height="550">
-          </iframe>
-        
-      </div>
-    </div>
-  </section> -->
-<!--End paper poster -->
-
-
-
-<!--BibTex citation -->
+  <!-- BibTeX -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
@@ -452,39 +349,31 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@inproceedings{Xu2026MindTheGap,
-  title={Mind the Gap: Learning Implicit Impedance in Visuomotor Policies via Intent-Execution Mismatch},
-  author={Xu, Cuijie and Zheng, Shurui and Su, Zihao and Xu, Yuanfan and Yi, Tinghao and Zhang, Xudong and Wang, Jian and Wang, Yu and Yu, Jinchen},
-  year={2026},
+      <pre id="bibtex-code"><code>@inproceedings{xu2026mindthegap,
+  title={Mind the Gap: Rethinking I/O Design for Contact-Rich Visuomotor Policy Learning},
+  author={Xu, Cuijie and Zheng, Shurui and Su, Zihao and Jian, Zhongchen and Xu, Yuanfan and Yi, Tinghao and Zhang, Xudong and Wang, Jian and Wang, Yu and Yu, Jincheng},
+  booktitle={Conference on Robot Learning (CoRL)},
+  year={2026}
 }</code></pre>
     </div>
-</section>
-<!--End BibTex citation -->
+  </section>
 
+  </main>
 
   <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>
